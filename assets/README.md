@@ -54,3 +54,6 @@ The bento override applies to both the standalone sentence-building lesson and v
 
 ## Restaurant lesson
 `restaurant-scenes.webp`: three equal columns depicting arrival for two people, ordering ramen from a picture menu, and requesting the bill. Original anime textbook artwork generated for this lesson; labels and all Japanese/Romaji text are in HTML. `restaurant.css` displays one complete panel per scene.
+
+## Cafe lesson
+`cafe-scenes.webp`: 3 columns × 2 rows, menu drinks (coffee/latte/cappuccino, matcha latte/mocha/tea), increasing cup sizes, hot versus iced coffee, adding whipped cream, normal versus reduced ice, cafe ordering. All teaching labels are in HTML.
