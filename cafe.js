@@ -307,11 +307,127 @@ function cafeMarkup() {
  return `<section id="level-five" class="lesson-level" hidden aria-labelledby="cafe-heading">
  <h2 id="cafe-heading">เลเวล 5 · ร้านกาแฟ</h2>
  <p class="lesson-lead">เลือกเมนู → เย็นหรือร้อน → ไซซ์ S / M / L → เพิ่มวิปครีม / ลดน้ำแข็ง ฟังแล้วลองพูดตามได้ทุกคำและทุกประโยค</p>
- <nav class="lesson-category-nav" aria-label="หัวข้อร้านกาแฟ">${cafeSections.map((g,i)=>`<a href="#cafe-topic-${i}">${g.title}</a>`).join('')}</nav>
+ <nav class="lesson-category-nav" aria-label="หัวข้อร้านกาแฟ">${cafeSections.map((g,i)=>`<a href="#cafe-topic-${i}">${g.title}</a>`).join('')}${cafeExtraSections.map((g,i)=>`<a href="#cafe-extra-${i}">${g.title}</a>`).join('')}</nav>
  ${cafeSections.map((g,i)=>`<section id="cafe-topic-${i}" class="pointing-box"><h3>${g.title}</h3>
  <div class="cafe-picture" role="img" aria-label="${g.alt}" style="background-position:${(g.art%3)*50}% ${Math.floor(g.art/3)*100}%"></div>
  <p class="lesson-note">${g.note}</p><div class="restaurant-dialogue">
  ${cafeRows.slice(g.start,g.start+g.count).map((r,j)=>`<article class="restaurant-line"><strong>${r[0]}</strong><p class="jp" lang="ja">${r[1]}</p><p class="romaji">${r[2]}</p><p class="reading">${r[3]}</p><p>${r[4]}</p><button class="listen" data-word="${cafeStart+g.start+j}">◖)) ฟังคำ / ประโยคนี้</button></article>`).join('')}</div></section>`).join('')}
+ ${cafeExtraMarkup()}
  <p class="lesson-note">อยากสั่งหลายชิ้น? เลือกเลเวล 6 เพื่อฝึกนับสิ่งของ 1–10 ตั้งแต่ hitotsu ถึง too</p>
  <p class="lesson-note">คำอ่านไทยเป็นเสียงโดยประมาณ ฟัง MP3 ควบคู่กัน · สระยาวเขียนซ้ำ เช่น コーヒー (koohii), 氷 (koori), ラージ (raaji) · คำช่วย を (o) อ่านว่า o และ は (wa) อ่านว่า wa</p></section>`;
 }
+
+const cafeExtraRows = [
+  [
+    "ลูกค้า",
+    "牛乳を豆乳に変更できますか。",
+    "Gyuunyuu o tounyuu ni henkou dekimasu ka.",
+    "กิวนิว โอะ โทนิว นิ เฮ็นโค เดะคิมัสกะ",
+    "เปลี่ยนนมวัวเป็นนมถั่วเหลืองได้ไหมครับ/คะ"
+  ],
+  [
+    "ลูกค้า",
+    "牛乳をオーツミルクに変更できますか。",
+    "Gyuunyuu o ootsu miruku ni henkou dekimasu ka.",
+    "กิวนิว โอะ โอทสึ มิรุคุ นิ เฮ็นโค เดะคิมัสกะ",
+    "เปลี่ยนนมวัวเป็นนมโอ๊ตได้ไหมครับ/คะ"
+  ],
+  [
+    "ลูกค้า",
+    "豆乳でお願いします。",
+    "Tounyuu de onegaishimasu.",
+    "โทนิว เดะ โอะเนะไกชิมัส",
+    "ขอใช้นมถั่วเหลืองครับ/ค่ะ"
+  ],
+  [
+    "พนักงาน",
+    "申し訳ありません。変更できません。",
+    "Moushiwake arimasen. Henkou dekimasen.",
+    "โมชิวะเคะ อะริมาเซ็น เฮ็นโค เดะคิมะเซ็น",
+    "ขออภัย เปลี่ยนไม่ได้ครับ/ค่ะ"
+  ],
+  [
+    "ลูกค้า",
+    "甘さ控えめでお願いします。",
+    "Amasa hikaeme de onegaishimasu.",
+    "อะมะซะ ฮิคะเอะเมะ เดะ โอะเนะไกชิมัส",
+    "ขอหวานน้อยครับ/ค่ะ"
+  ],
+  [
+    "ลูกค้า",
+    "シロップを半分にしてください。",
+    "Shiroppu o hanbun ni shite kudasai.",
+    "ชิรปปุ โอะ ฮัมบุน นิ ชิเตะ คุดะไซ",
+    "ขอใส่ไซรัปครึ่งหนึ่งของปกติครับ/ค่ะ"
+  ],
+  [
+    "ลูกค้า",
+    "シロップなしでお願いします。",
+    "Shiroppu nashi de onegaishimasu.",
+    "ชิรปปุ นะชิ เดะ โอะเนะไกชิมัส",
+    "ขอไม่ใส่ไซรัปครับ/ค่ะ"
+  ],
+  [
+    "พนักงาน",
+    "甘さは調整できません。",
+    "Amasa wa chousei dekimasen.",
+    "อะมะซะ วะ โชเซ เดะคิมะเซ็น",
+    "ปรับความหวานไม่ได้ครับ/ค่ะ"
+  ],
+  [
+    "ลูกค้า",
+    "追加料金はかかりますか。",
+    "Tsuika ryoukin wa kakarimasu ka.",
+    "ทสึอิคะ เรียวคิน วะ คะคะริมัสกะ",
+    "มีค่าใช้จ่ายเพิ่มไหมครับ/คะ"
+  ],
+  [
+    "ลูกค้า",
+    "追加料金はいくらですか。",
+    "Tsuika ryoukin wa ikura desu ka.",
+    "ทสึอิคะ เรียวคิน วะ อิคุระ เดสกะ",
+    "ค่าใช้จ่ายเพิ่มเท่าไรครับ/คะ"
+  ],
+  [
+    "พนักงาน",
+    "五十円追加になります。",
+    "Gojuu en tsuika ni narimasu.",
+    "โกะจู เอ็น ทสึอิคะ นิ นะริมัส",
+    "มีค่าใช้จ่ายเพิ่ม 50 เยนครับ/ค่ะ"
+  ],
+  [
+    "พนักงาน",
+    "追加料金はかかりません。",
+    "Tsuika ryoukin wa kakarimasen.",
+    "ทสึอิคะ เรียวคิน วะ คะคะริมาเซ็น",
+    "ไม่มีค่าใช้จ่ายเพิ่มครับ/ค่ะ"
+  ],
+  [
+    "ลูกค้า",
+    "それでお願いします。",
+    "Sore de onegaishimasu.",
+    "โซะเระ เดะ โอะเนะไกชิมัส",
+    "ตกลง เอาตามนั้นครับ/ค่ะ"
+  ]
+];
+const cafeExtraSections = [
+  {
+    "title": "7 · เปลี่ยนส่วนผสม",
+    "note": "ใช้รูป A を B に変更できますか (A o B ni henkou dekimasu ka) = เปลี่ยน A เป็น B ได้ไหม เช่น 牛乳 (gyuunyuu) = นมวัว, 豆乳 (tounyuu) = นมถั่วเหลือง และ オーツミルク (ootsu miruku) = นมโอ๊ต",
+    "start": 0,
+    "count": 4
+  },
+  {
+    "title": "8 · ลดหวานและไม่ใส่ไซรัป",
+    "note": "甘さ控えめ (amasa hikaeme) = หวานน้อย · シロップ (shiroppu) = ไซรัป · 半分 (hanbun) = ครึ่งหนึ่ง การไม่ใส่ไซรัปไม่ได้หมายความว่าไม่มีน้ำตาล เพราะนมหรือส่วนผสมสำเร็จรูปอาจมีน้ำตาลอยู่แล้ว บางเมนูปรับความหวานไม่ได้",
+    "start": 4,
+    "count": 4
+  },
+  {
+    "title": "9 · ถามราคาเพิ่มก่อนยืนยัน",
+    "note": "追加料金 (tsuika ryoukin) = ค่าใช้จ่ายเพิ่ม · かかりますか (kakarimasu ka) = มีค่าใช้จ่ายไหม · いくら (ikura) = เท่าไร ตัวเลขด้านล่างเป็นบทสนทนาสมมติ ค่าบริการจริงขึ้นอยู่กับร้าน",
+    "start": 8,
+    "count": 5
+  }
+];
+function cafeExtraMarkup(){return cafeExtraSections.map((g,i)=>`<section class="pointing-box" id="cafe-extra-${i}"><h3>${g.title}</h3><p class="lesson-note">${g.note}</p><div class="restaurant-dialogue">${cafeExtraRows.slice(g.start,g.start+g.count).map((r,j)=>`<article class="restaurant-line"><strong>${r[0]}</strong><p class="jp" lang="ja">${r[1]}</p><p class="romaji">${r[2]}</p><p class="reading">${r[3]}</p><p>${r[4]}</p><button class="listen" data-word="${cafeExtraStart+g.start+j}">◖)) ฟังประโยคนี้</button></article>`).join('')}</div></section>`).join('')}
