@@ -1,1 +1,2 @@
 .counting-grid img{display:block;width:100%;height:auto;margin-bottom:12px;border-radius:12px}.counting-grid strong{display:block}
+.each-diagram{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px 0}.each-diagram>div{flex:1 1 180px;padding:18px;background:#fbf2e2;border:1px solid #d5ab7b;border-radius:12px;text-align:center}.each-diagram span{display:inline-block;padding:12px;border-radius:8px;background:#fffaf0;border:2px solid #d97863}.each-diagram>div:last-child span{border-color:#50745a}
