@@ -60,3 +60,6 @@ The bento override applies to both the standalone sentence-building lesson and v
 
 ## Counting diagrams
 `counting-1.svg` through `counting-10.svg`: original warm cream/coral cake diagrams, one cake per group element, laid out left to right in rows of five. Quantities exactly match each lesson card. Teaching text remains in HTML.
+
+## Meat and ingredients
+`ingredients.webp`: 3 columns × 2 rows: beef, pork, chicken; fish, shrimp, eggs. Original warm anime textbook food illustrations with animal-origin pictograms; all Japanese and Romaji captions remain in HTML.
