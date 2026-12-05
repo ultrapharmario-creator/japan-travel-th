@@ -312,5 +312,6 @@ function cafeMarkup() {
  <div class="cafe-picture" role="img" aria-label="${g.alt}" style="background-position:${(g.art%3)*50}% ${Math.floor(g.art/3)*100}%"></div>
  <p class="lesson-note">${g.note}</p><div class="restaurant-dialogue">
  ${cafeRows.slice(g.start,g.start+g.count).map((r,j)=>`<article class="restaurant-line"><strong>${r[0]}</strong><p class="jp" lang="ja">${r[1]}</p><p class="romaji">${r[2]}</p><p class="reading">${r[3]}</p><p>${r[4]}</p><button class="listen" data-word="${cafeStart+g.start+j}">◖)) ฟังคำ / ประโยคนี้</button></article>`).join('')}</div></section>`).join('')}
+ <p class="lesson-note">อยากสั่งหลายชิ้น? เลือกเลเวล 6 เพื่อฝึกนับสิ่งของ 1–10 ตั้งแต่ hitotsu ถึง too</p>
  <p class="lesson-note">คำอ่านไทยเป็นเสียงโดยประมาณ ฟัง MP3 ควบคู่กัน · สระยาวเขียนซ้ำ เช่น コーヒー (koohii), 氷 (koori), ラージ (raaji) · คำช่วย を (o) อ่านว่า o และ は (wa) อ่านว่า wa</p></section>`;
 }

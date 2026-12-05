@@ -52,6 +52,9 @@ romaji.push(...restaurantRows.map(r=>r[2]));
 const cafeStart=rows.length;
 rows.push(...cafeRows.map(r=>['food',r[1],r[3],r[4]]));
 romaji.push(...cafeRows.map(r=>r[2]));
+const countingStart=rows.length;
+rows.push(...countingRows.map(r=>['food',r[0],r[2],r[3]]));
+romaji.push(...countingRows.map(r=>r[1]));
 const phrases=rows.map((r,id)=>({id,category:r[0],jp:r[1],reading:r[2],meaning:r[3],romaji:romaji[id]}));
 const $=s=>document.querySelector(s);
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}

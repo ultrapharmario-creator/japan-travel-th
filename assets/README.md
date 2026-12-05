@@ -57,3 +57,6 @@ The bento override applies to both the standalone sentence-building lesson and v
 
 ## Cafe lesson
 `cafe-scenes.webp`: 3 columns × 2 rows, menu drinks (coffee/latte/cappuccino, matcha latte/mocha/tea), increasing cup sizes, hot versus iced coffee, adding whipped cream, normal versus reduced ice, cafe ordering. All teaching labels are in HTML.
+
+## Counting diagrams
+`counting-1.svg` through `counting-10.svg`: original warm cream/coral cake diagrams, one cake per group element, laid out left to right in rows of five. Quantities exactly match each lesson card. Teaching text remains in HTML.
