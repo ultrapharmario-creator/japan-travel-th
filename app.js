@@ -61,6 +61,9 @@ romaji.push(...cafeExtraRows.map(r=>r[2]));
 const ingredientStart=rows.length;
 rows.push(...ingredientRows.map(r=>['food',r[1],r[3],r[4]]));
 romaji.push(...ingredientRows.map(r=>r[2]));
+const konbiniFoodStart=rows.length;
+rows.push(...konbiniFoodRows.map(r=>['konbini',r[0],r[2],r[3]]));
+romaji.push(...konbiniFoodRows.map(r=>r[1]));
 const phrases=rows.map((r,id)=>({id,category:r[0],jp:r[1],reading:r[2],meaning:r[3],romaji:romaji[id]}));
 const $=s=>document.querySelector(s);
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}

@@ -26,11 +26,13 @@ const server=http.createServer((req,res)=>{
  const cacheCount=await page.evaluate(async()=>{const names=await caches.keys();const c=await caches.open(names.find(n=>n.startsWith('tabi-offline-')));return(await c.keys()).length});assert.equal(cacheCount,files.length+1);
  console.log(`PASS retry completes all ${files.length} files`);
  await context.setOffline(true);await page.close();page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'?v=offline-flight');await page.waitForFunction(()=>document.querySelector('#offline-status').textContent.includes('พร้อมใช้แบบออฟไลน์'));
- for(let i=1;i<=7;i++){await page.locator(`[data-lesson-level="${i}"]`).click();assert.equal(await page.locator('.lesson-level:visible').count(),1)}
- await page.locator('[data-word="275"]').click();await page.waitForFunction(()=>document.querySelector('#audio-player').duration>0);await page.waitForFunction(()=>!document.querySelector('#audio-player').paused);
+ for(let i=1;i<=8;i++){await page.locator(`[data-lesson-level="${i}"]`).click();assert.equal(await page.locator('.lesson-level:visible').count(),1)}
+ await page.locator('[data-word="289"]').click();await page.waitForFunction(()=>document.querySelector('#audio-player').duration>0);await page.waitForFunction(()=>!document.querySelector('#audio-player').paused);
+ console.log(await page.evaluate(async()=>{for(let id=276;id<=289;id++){const a=new Audio('audio/phrase-'+id+'.mp3');await new Promise((ok,bad)=>{a.onloadedmetadata=ok;a.onerror=()=>bad(Error('audio '+id));a.load()});if(!(a.duration>0))throw Error('empty audio')}return 'PASS all 14 new MP3s decode offline'}));
  const ranges=await page.evaluate(async()=>{const r=await fetch('audio/phrase-275.mp3?v=4',{headers:{Range:'bytes=0-99'}});const bad=await fetch('audio/phrase-275.mp3',{headers:{Range:'bytes=99999999-'}});return {status:r.status,len:(await r.arrayBuffer()).byteLength,range:r.headers.get('content-range'),bad:bad.status}});assert.equal(ranges.status,206);assert.equal(ranges.len,100);assert.equal(ranges.bad,416);
- console.log('PASS fresh offline tab, query URL, 7 levels, MP3 playback and byte ranges');
- const image=await page.evaluate(async()=>{let img=new Image();img.src='assets/ingredients.webp';await img.decode();return img.naturalWidth});assert(image>0);
+ console.log('PASS fresh offline tab, query URL, 8 levels, MP3 playback and byte ranges');
+ assert.equal(await page.locator('#level-eight .restaurant-line').count(),14);
+ const image=await page.evaluate(async()=>{let img=new Image();img.src='assets/konbini-food.webp';await img.decode();return img.naturalWidth});assert(image>0);
  for(const width of[390,1280]){await page.setViewportSize({width,height:900});assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth));await page.locator('.offline-box').screenshot({path:`/tmp/tabi-offline-${width}.png`})}
  await page.reload();await page.waitForFunction(()=>document.querySelector('#offline-status').textContent.includes('พร้อมใช้แบบออฟไลน์'));assert.deepEqual(errors,[]);console.log('PASS offline images, repeat reload, mobile/desktop, no JS errors');await browser.close();await new Promise(resolve=>server.close(resolve));
 })().catch(e=>{console.error(e);process.exit(1)});

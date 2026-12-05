@@ -63,3 +63,6 @@ The bento override applies to both the standalone sentence-building lesson and v
 
 ## Meat and ingredients
 `ingredients.webp`: 3 columns × 2 rows: beef, pork, chicken; fish, shrimp, eggs. Original warm anime textbook food illustrations with animal-origin pictograms; all Japanese and Romaji captions remain in HTML.
+
+## Convenience-store food
+`konbini-food.webp`: 3 columns × 2 rows, nikuman (minced pork), pizaman (tomato/cheese), anman (red bean); karaage tray, oden with daikon/egg/fishcake/konjac, wrapped sandwich. Original warm anime textbook artwork. Each complete panel has aspect ratio 2:3. Teaching labels remain in HTML.
