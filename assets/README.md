@@ -51,3 +51,6 @@ The bento override applies to both the standalone sentence-building lesson and v
 `vocabulary-customer-request-warming.webp` replaces ask-to-warm with a standalone square: customer points directly at the microwave door while asking to warm the bento. The Level 2 change-of-mind lesson uses separate scene rows: warm-decline-gentle alongside the initial refusal, then change-warming alongside the later warming request.
 
 `vocabulary-remaining-two.webp` illustrates 他の二つ (hoka no futatsu): the remaining red/yellow pair is highlighted and grouped, while the selected blue box is separated. Use it for the hoka no explanation and the remaining-two warming request. It teaches the reference group, not another no-warming instruction.
+
+## Restaurant lesson
+`restaurant-scenes.webp`: three equal columns depicting arrival for two people, ordering ramen from a picture menu, and requesting the bill. Original anime textbook artwork generated for this lesson; labels and all Japanese/Romaji text are in HTML. `restaurant.css` displays one complete panel per scene.
