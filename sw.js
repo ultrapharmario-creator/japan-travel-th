@@ -74,6 +74,8 @@ self.addEventListener('fetch', event => {
  const url = new URL(event.request.url);
  if (url.origin !== self.location.origin || !url.href.startsWith(base)) return;
  url.search = ''; url.hash = '';
+ // Do not rewrite a different website under this origin into this app.
+ if (event.request.mode === 'navigate' && url.pathname !== new URL(base).pathname && url.pathname !== new URL('index.html', base).pathname) return;
  const key = event.request.mode === 'navigate' ? absolute('index.html') : url.href;
  if (!allowed.has(key)) return;
  event.respondWith((async () => {

@@ -1,0 +1,2 @@
+# Mandarin learning content
+This is a separate Mandarin Chinese app for Thai beginners. Use Simplified Chinese (zh-Hans) and tone-marked Pinyin immediately alongside all learner-facing Chinese. Include Thai approximate readings and translations. Explain classifier differences and tone changes. Never replace Chinese audio with Japanese audio. Store all Mandarin data under mandarin-* keys and its own scoped service worker/cache. Keep original Japanese app working. Run the local offline asset builder after changing shipped files.
