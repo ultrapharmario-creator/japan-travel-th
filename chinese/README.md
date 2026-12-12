@@ -8,3 +8,6 @@
 เปิดด้วย HTTP static server ที่ root ของ repository แล้วไป `/chinese/` ใช้ HTTPS บน GitHub Pages สำหรับ service worker กดดาวน์โหลดทุกบทและรอจนครบก่อนเปิดโหมดเครื่องบิน ข้อมูลและ cache แยกจากเว็บญี่ปุ่น ต้องดาวน์โหลดภายในเว็บจีนด้วย
 
 แก้เนื้อหาใน `lessons.json` แล้วสร้าง `data.js` ให้ตรงกัน เสียงอยู่ใน `audio/phrase-ID.mp3` จากนั้นรัน `python tools/build-offline.py` ก่อน commit ทุกครั้งเมื่อแก้ไฟล์เว็บ/ภาพ/เสียง รัน browser regression ด้วย `node tools/test-site.cjs`
+
+## Pronunciation replacements
+IDs 9 and 65 use versioned `phrase-ID-na-v2.mp3` standard-Mandarin recordings from gTTS to match the displayed nàge. The lesson notes also explain colloquial nèige. Explicit audio paths in `lessons.json`/`data.js` prevent old MP3 cache reuse. The regression test verifies both corrected audio paths offline. Existing files are retained for older downloaded app versions.
